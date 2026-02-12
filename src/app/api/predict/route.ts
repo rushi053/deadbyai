@@ -22,16 +22,20 @@ function normalizeJobTitle(title: string): string {
   return title.toLowerCase().trim().replace(/\s+/g, ' ');
 }
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-  timeout: 15000,
-  maxRetries: 2,
-});
+function getOpenAI() {
+  return new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+    timeout: 15000,
+    maxRetries: 2,
+  });
+}
 
-const supabase = createClient(
-  process.env.SUPABASE_URL || '',
-  process.env.SUPABASE_ANON_KEY || ''
-);
+function getSupabase() {
+  return createClient(
+    process.env.SUPABASE_URL || '',
+    process.env.SUPABASE_ANON_KEY || ''
+  );
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -57,6 +61,7 @@ export async function POST(request: NextRequest) {
     const jobKey = normalizeJobTitle(jobTitle);
 
     // 1. Check cache first
+    const supabase = getSupabase();
     const { data: cached } = await supabase
       .from('deadbyai_predictions')
       .select('job_title, days_remaining, confidence_score, roast, replaced_by, survival_tip')
@@ -105,7 +110,7 @@ Respond with ONLY this JSON:
   "survivalTip": "<one sarcastic but oddly practical survival tip, dark humor>"
 }`;
 
-    const completion = await openai.chat.completions.create({
+    const completion = await getOpenAI().chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
         {

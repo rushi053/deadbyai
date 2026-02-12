@@ -95,7 +95,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center relative grid-bg" style={{ paddingLeft: '32px', paddingRight: '32px' }}>
+    <main className="min-h-screen flex flex-col items-center justify-center relative grid-bg" style={{ padding: 'clamp(60px, 12vh, 120px) 32px clamp(40px, 6vh, 80px)' }}>
       <FloatingTombstones />
 
       {/* Ambient glows */}
@@ -182,6 +182,25 @@ export default function Home() {
                 </span>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Methodology - tongue in cheek */}
+        <div className="fade-up" style={{ marginTop: '32px' }}>
+          <div style={{ padding: '0 4px' }}>
+            <p className="text-[var(--text-muted)] text-xs uppercase tracking-widest font-medium text-center" style={{ marginBottom: '16px' }}>
+              🔬 Our &quot;Methodology&quot;
+            </p>
+            <div className="text-[var(--text-muted)] text-xs sm:text-sm leading-loose font-mono" style={{ opacity: 0.5 }}>
+              <p>→ 147 proprietary AI models running in parallel</p>
+              <p>→ Real-time 𝕏 sentiment analysis of your boss&apos;s tweets</p>
+              <p>→ LinkedIn recruiter panic index (updated hourly)</p>
+              <p>→ GitHub Copilot&apos;s internal confidence score (leaked)</p>
+              <p>→ One guy who just &quot;has a feeling about these things&quot;</p>
+            </div>
+            <p className="text-[var(--text-muted)] text-xs text-center" style={{ marginTop: '12px', opacity: 0.3 }}>
+              accuracy: somewhere between a horoscope and a fortune cookie 🥠
+            </p>
           </div>
         </div>
 
